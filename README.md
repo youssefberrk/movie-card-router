@@ -9,7 +9,7 @@ A simple **React Movie App** built with **React-Bootstrap** that lets users:
 
 ---
 
-## Demo
+## 👀 Demo
 
 [![mov.png](https://i.postimg.cc/k4YGt7Wy/mov.png)](https://postimg.cc/dkdwbPH7)
 
