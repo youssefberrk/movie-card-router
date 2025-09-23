@@ -43,6 +43,6 @@ src/
 ├── Filter.js       # Search and filter by title/rating + add movie form
 └── index.js        # Entry point
 ```
-## Author
+## 🪶 Author
 
 github.com/youssefberrk
