@@ -1,8 +1,10 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import { useState } from "react";
 import { Container } from "react-bootstrap";
 import Filter from "./Filter";
 import MovieList from "./MovieList";
+import MovieInfo from "./MovieInfo";
 
 function App() {
 	const [movies, setMovies] = useState([
@@ -13,6 +15,7 @@ function App() {
 			posterURL:
 				"https://m.media-amazon.com/images/I/91obuWzA3XL._UF894,1000_QL80_.jpg",
 			rating: 8.7,
+			trailerURL: "https://www.youtube.com/embed/zSWdZVtXT7E",
 		},
 		{
 			title: "The Dark Knight",
@@ -21,8 +24,9 @@ function App() {
 			posterURL:
 				"https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg",
 			rating: 9.1,
+			trailerURL: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
 		},
-		
+
 		{
 			title: "Avengers",
 			description:
@@ -30,6 +34,7 @@ function App() {
 			posterURL:
 				"https://m.media-amazon.com/images/I/71eHZFw+GlL._UF894,1000_QL80_.jpg",
 			rating: 8,
+			trailerURL: "https://www.youtube.com/watch?v=SODzP0b7DE4",
 		},
 		{
 			title: "Oppenheimer",
@@ -38,9 +43,9 @@ function App() {
 			posterURL:
 				"https://www.indiewire.com/wp-content/uploads/2023/12/Oppenheimer-Posters.jpg?w=750",
 			rating: 8.3,
+			trailerURL: "https://www.youtube.com/watch?v=uYPbbksJxIg",
 		},
-		
-		
+
 		{
 			title: "John Wick",
 			description:
@@ -48,6 +53,7 @@ function App() {
 			posterURL:
 				"https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_FMjpg_UX1000_.jpg",
 			rating: 7.5,
+			trailerURL: "https://www.youtube.com/watch?v=C0BMx-qxsP4",
 		},
 		{
 			title: "The Irishman",
@@ -56,6 +62,8 @@ function App() {
 			posterURL:
 				"https://i.pinimg.com/736x/cd/a2/40/cda2402a3a6a9eabafd0aab6bc096c8e.jpg",
 			rating: 7.8,
+			trailerURL:
+				"https://www.youtube.com/watch?v=WHXxVmeGQUc&pp=ygUMdGhlIGlyaXNobWFu",
 		},
 	]);
 	const [titleFilter, setTitleFilter] = useState("");
@@ -91,7 +99,12 @@ function App() {
 				setRateFilter={setRateFilter}
 				addMovie={addMovie}
 			/>
-			<MovieList movies={filteredMovies} />
+			<Router>
+				<Routes>
+					<Route path="/" element={<MovieList movies={filteredMovies} />} />
+					<Route path="/movie/:title" element={<MovieInfo movies={movies} />} />
+				</Routes>
+			</Router>
 		</Container>
 	);
 }
